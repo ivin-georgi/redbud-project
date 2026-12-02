@@ -1,0 +1,6 @@
+model,true_negative,false_positive,false_negative,true_positive
+majority_baseline,0,87,0,116
+month_baseline,86,1,10,106
+logistic_regression,83,4,5,111
+decision_tree,86,1,14,102
+random_forest,85,2,12,104
