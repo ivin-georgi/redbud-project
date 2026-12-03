@@ -24,7 +24,7 @@ The full write-up is in [`REPORT.md`](REPORT.md).
 | **Decision tree (primary)** | **0.931** | **0.934 [0.901, 0.964]** |
 | Random forest | 0.925 | 0.937 [0.903, 0.967] |
 
-- Observation date alone predicts flowering status with about 93% balanced accuracy. Adding latitude and longitude does not improve any model.
+- Observation date alone predicts flowering status with about 93% balanced accuracy. Adding latitude and longitude provided no consistent improvement across the evaluated models.
 - The decision tree was chosen as the primary model by development-set nested CV before the test set was used. On the test set it cannot be distinguished from the month baseline, logistic regression or random forest (paired bootstrap CIs include zero).
 - Errors concentrate at the edges of the bloom season: January early bloomers in southern Texas and late-April bloomers.
 
@@ -158,7 +158,11 @@ The scripts generate:
 
 The corresponding detailed CSV files contain individual fold results.
 
+The final report uses the nested-CV logistic regression results from logistic_ablation_summary.csv, rather than the initial logistic regression results in cross_validation_summary.csv.
+
 ## Reproducibility Notes
+
+Initial exploratory visualizations use the full dataset of 1,012 observations. Model selection, hyperparameter tuning, and cross-validation use only the development set.
 
 The original development/test split is fixed using random seed 42. Repeated cross-validation uses seeds 42, 123, and 2026.
 
