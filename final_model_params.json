@@ -1,0 +1,18 @@
+{
+  "logistic_regression": {
+    "model__C": 1,
+    "model__class_weight": "balanced"
+  },
+  "decision_tree": {
+    "class_weight": null,
+    "criterion": "gini",
+    "max_depth": 2,
+    "min_samples_leaf": 1
+  },
+  "random_forest": {
+    "class_weight": "balanced",
+    "max_depth": null,
+    "max_features": null,
+    "min_samples_leaf": 5
+  }
+}
